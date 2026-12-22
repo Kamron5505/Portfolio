@@ -101,7 +101,8 @@ export type Dict = {
     eyebrow: string;
     title: string;
     // Aligned by index with PROJECTS in data.ts.
-    items: { description: string; meta?: string }[];
+    // href overrides the data.ts link when the project has a page in this language.
+    items: { description: string; meta?: string; href?: string }[];
   };
   highlights: { eyebrow: string; title: string };
   quiz: QuizText;
@@ -182,7 +183,11 @@ const en: Dict = {
   projects: {
     eyebrow: 'selected work',
     title: 'Projects',
-    items: PROJECTS.map((p) => ({ description: p.description, meta: p.meta })),
+    items: PROJECTS.map((p) => ({
+      description: p.description,
+      meta: p.meta,
+      href: p.name === 'CEO AI' ? 'https://www.ceo-ai.uz/en/' : undefined,
+    })),
   },
   highlights: { eyebrow: 'moments', title: 'Highlights' },
   quiz: {
@@ -389,6 +394,11 @@ const uz: Dict = {
       {
         description:
           "Coca-Cola mahsulotlari eksporti kompaniyasi sayti: mahsulot qatori, eksport geografiyasi va ulgurji xaridorlar uchun ariza formasi.",
+        meta: 'Tijorat · 2026',
+      },
+      {
+        description:
+          "Biznes uchun AI agentlar yaratadigan Toshkentdagi CEO AI kompaniyasi sayti: to'rt til va audit uchun ariza formasi.",
         meta: 'Tijorat · 2026',
       },
       {
@@ -638,6 +648,12 @@ const ru: Dict = {
         description:
           'Сайт компании-экспортёра продукции Coca-Cola: продуктовая линейка, география экспорта и форма заявки для оптовых покупателей.',
         meta: 'Коммерция · 2026',
+      },
+      {
+        description:
+          'Сайт CEO AI, ташкентской компании, которая делает ИИ-агентов для бизнеса: четыре языка и заявка на аудит.',
+        meta: 'Коммерция · 2026',
+        href: 'https://www.ceo-ai.uz/ru/',
       },
       {
         description:

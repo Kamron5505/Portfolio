@@ -140,6 +140,16 @@ export const PROJECTS: Project[] = [
     cover: '/projects/expobrokgroup.webp',
   },
   {
+    name: 'CEO AI',
+    description:
+      'Site for CEO AI, a Tashkent company building AI agents for business: four languages and an audit request form.',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    href: 'https://www.ceo-ai.uz/',
+    featured: true,
+    meta: 'Commercial · 2026',
+    cover: '/projects/ceo-ai.webp',
+  },
+  {
     name: 'StarPayUz Bot',
     description:
       'Telegram mini app for buying Stars and Premium: balance, order flow, gifts and a user rating inside the bot.',

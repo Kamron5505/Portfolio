@@ -109,7 +109,7 @@ const buildProjects = (locale: Locale): ProjectItem[] => {
   return PROJECTS.map((p, i) => ({
     id: i + 1,
     name: p.name,
-    href: p.href,
+    href: items[i]?.href ?? p.href,
     // Как и с CV: путь обнуляется, если файла нет в public/. Иначе карточка
     // отрисовала бы <Image> на 404 — с дырой в вёрстке вместо обложки.
     cover: assetExists(p.cover) ? (p.cover as string) : null,
