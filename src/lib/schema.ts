@@ -1,4 +1,6 @@
 import type { SiteInfo, SocialItem, UiText } from './content';
+import { SKILLS } from './data';
+import { getFaq } from './faq';
 import { localeUrl, LOCALES, type Locale } from './i18n';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -10,6 +12,9 @@ import { localeUrl, LOCALES, type Locale } from './i18n';
 // BreadcrumbList.itemListElement. Так Google видит один граф, а не три
 // независимых объекта.
 // ─────────────────────────────────────────────────────────────────────────────
+
+// The job as search engines and AI assistants should state it: the same words as on the page.
+const JOB = 'AI Agent Developer';
 
 /** Абсолютный URL из пути в public/ или готовой внешней ссылки. */
 const absolute = (site: SiteInfo, src: string) =>
@@ -38,24 +43,10 @@ function personSchema(site: SiteInfo, socials: SocialItem[]) {
           caption: `${site.name} — ${site.role}`,
         }
       : undefined,
-    jobTitle: [site.role, 'Web Developer'],
-    description: `${site.name} — ${site.role} based in ${site.location}. ${site.tagline}`,
+    jobTitle: [JOB, 'Telegram Bot Developer', 'Web Developer'],
+    description: `${site.name} — ${JOB} based in ${site.location}. Builds AI agents, Telegram bots and websites for business.`,
     email: `mailto:${site.email}`,
-    knowsAbout: [
-      'Frontend Development',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'JavaScript',
-      'Responsive Web Design',
-      'Web Performance',
-      'Core Web Vitals',
-      'SEO',
-      'Tailwind CSS',
-      'Node.js',
-      'PostgreSQL',
-      'REST API',
-    ],
+    knowsAbout: ['AI agents', 'Business process automation', 'Telegram bots', 'Web development', ...SKILLS.flatMap((g) => g.items)],
     knowsLanguage: ['uz', 'ru', 'en'],
     nationality: { '@type': 'Country', name: 'Uzbekistan' },
     homeLocation: {
@@ -68,9 +59,9 @@ function personSchema(site: SiteInfo, socials: SocialItem[]) {
     },
     hasOccupation: {
       '@type': 'Occupation',
-      name: site.role,
+      name: JOB,
       occupationLocation: { '@type': 'City', name: 'Tashkent' },
-      skills: 'React, Next.js, TypeScript, responsive layout, web performance, SEO',
+      skills: SKILLS.flatMap((g) => g.items).join(', '),
     },
     // Резюме, привязанное к сущности, — поисковики индексируют PDF под именем.
     // site.cv пуст, пока файла нет в public/, поэтому битой ссылки не будет.
@@ -147,11 +138,29 @@ function breadcrumbSchema(site: SiteInfo, ui: UiText, locale: Locale) {
   };
 }
 
+// The same questions and answers that the FAQ section shows on this page.
+function faqSchema(site: SiteInfo, locale: Locale) {
+  const url = localeUrl(locale, site.url);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    inLanguage: locale,
+    about: { '@id': `${site.url}/#person` },
+    mainEntity: getFaq(locale).items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    })),
+  };
+}
+
 export function buildSchemas(site: SiteInfo, ui: UiText, socials: SocialItem[], locale: Locale) {
   return [
     personSchema(site, socials),
     websiteSchema(site),
     profilePageSchema(site, ui, locale),
     breadcrumbSchema(site, ui, locale),
+    faqSchema(site, locale),
   ];
 }
