@@ -67,7 +67,7 @@ export const SITE = {
   // окажется в public/, всё включится само — менять код не нужно.
   cv: '/Kamron_Fazilov_CV.pdf',
   createdAt: '2026-07-14',
-  updatedAt: '2026-07-14',
+  updatedAt: '2026-12-23',
 } as const;
 
 export const SOCIALS = [

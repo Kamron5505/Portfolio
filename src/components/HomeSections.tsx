@@ -6,9 +6,11 @@ import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
 import Highlights from '@/components/Highlights';
 import Quiz from '@/components/Quiz';
+import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { getContent } from '@/lib/content';
+import { getFaq } from '@/lib/faq';
 import type { Locale } from '@/lib/i18n';
 
 // Контент читается из базы ровно один раз за рендер страницы и передаётся
@@ -41,6 +43,7 @@ export default async function HomeSections({ locale }: { locale: Locale }) {
         <Projects ui={ui} projects={projects} />
         <Highlights ui={ui} highlights={highlights} />
         <Quiz ui={ui} locale={locale} />
+        <Faq faq={getFaq(locale)} />
         <Contact site={site} ui={ui} socials={socials} />
       </main>
       <Footer site={site} ui={ui} />
