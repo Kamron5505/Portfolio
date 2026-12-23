@@ -1,10 +1,20 @@
 import type { ServiceItem, UiText } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 import AgentFunnel from './AgentFunnel';
+import PageLinks from './PageLinks';
 import Reveal from './Reveal';
 import ServiceCards from './ServiceCards';
 import Slide from './Slide';
 
-export default function Services({ ui, services }: { ui: UiText; services: ServiceItem[] }) {
+export default function Services({
+  ui,
+  services,
+  locale,
+}: {
+  ui: UiText;
+  services: ServiceItem[];
+  locale: Locale;
+}) {
   return (
     <Slide id="services">
       <div className="slide-body">
@@ -15,6 +25,7 @@ export default function Services({ ui, services }: { ui: UiText; services: Servi
 
         <Reveal className="mt-12">
           <ServiceCards services={services} />
+          <PageLinks locale={locale} className="mt-6" />
         </Reveal>
 
         <Reveal>

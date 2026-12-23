@@ -1,5 +1,6 @@
 import type { SiteInfo, SocialItem, UiText } from './content';
 import { SKILLS } from './data';
+import { getAnswerPages, pageUrl, PAGE_UPDATED, type PageSlug } from './answer-pages';
 import { getFaq } from './faq';
 import { localeUrl, LOCALES, type Locale } from './i18n';
 
@@ -155,12 +156,71 @@ function faqSchema(site: SiteInfo, locale: Locale) {
   };
 }
 
-export function buildSchemas(site: SiteInfo, ui: UiText, socials: SocialItem[], locale: Locale) {
+// Person and WebSite go on every page (RootDocument).
+export function buildSiteSchemas(site: SiteInfo, socials: SocialItem[]) {
+  return [personSchema(site, socials), websiteSchema(site)];
+}
+
+// These describe the home page only.
+export function buildHomeSchemas(site: SiteInfo, ui: UiText, locale: Locale) {
+  return [profilePageSchema(site, ui, locale), breadcrumbSchema(site, ui, locale), faqSchema(site, locale)];
+}
+
+export function buildPageSchemas(site: SiteInfo, locale: Locale, slug: PageSlug) {
+  const text = getAnswerPages(locale);
+  const page = text.pages[slug];
+  const url = pageUrl(locale, slug);
+  const person = { '@id': `${site.url}/#person` };
+
   return [
-    personSchema(site, socials),
-    websiteSchema(site),
-    profilePageSchema(site, ui, locale),
-    breadcrumbSchema(site, ui, locale),
-    faqSchema(site, locale),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: page.service.name,
+      serviceType: page.service.type,
+      description: page.service.description,
+      url,
+      provider: person,
+      areaServed: [
+        { '@type': 'City', name: 'Tashkent' },
+        { '@type': 'Country', name: 'Uzbekistan' },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: text.home, item: localeUrl(locale, site.url) },
+        { '@type': 'ListItem', position: 2, name: page.label, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.title,
+      description: page.description,
+      inLanguage: locale,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: person,
+      mainEntity: { '@id': `${url}#service` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      dateModified: PAGE_UPDATED,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: locale,
+      about: person,
+      mainEntity: page.faq.items.map((i) => ({
+        '@type': 'Question',
+        name: i.q,
+        acceptedAnswer: { '@type': 'Answer', text: i.a },
+      })),
+    },
   ];
 }

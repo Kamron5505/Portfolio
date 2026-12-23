@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
+import { PAGE_SLUGS, PAGE_UPDATED, pageUrl } from '@/lib/answer-pages';
 import { getContent } from '@/lib/content';
+import { LOCALES } from '@/lib/i18n';
 
 // Публичных страниц у сайта ровно три — по одной на язык. Всё остальное
 // (/admin, /api, /offline) в карту не попадает намеренно: это либо закрытые,
@@ -28,6 +30,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/uz`, lastModified, changeFrequency: 'monthly', priority: 0.9, alternates: { languages } },
     { url: `${site.url}/ru`, lastModified, changeFrequency: 'monthly', priority: 0.9, alternates: { languages } },
   ];
+
+  for (const slug of PAGE_SLUGS) {
+    const alternates = {
+      languages: {
+        en: pageUrl('en', slug),
+        uz: pageUrl('uz', slug),
+        ru: pageUrl('ru', slug),
+        'x-default': pageUrl('en', slug),
+      },
+    };
+    for (const locale of LOCALES) {
+      pages.push({
+        url: pageUrl(locale, slug),
+        lastModified: new Date(PAGE_UPDATED),
+        changeFrequency: 'monthly',
+        priority: 0.8,
+        alternates,
+      });
+    }
+  }
 
   // PDF резюме — индексируемый контент: Google показывает PDF по имени.
   // site.cv уже проверен в content.ts: если файла нет, поле пустое и записи

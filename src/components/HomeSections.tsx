@@ -12,6 +12,7 @@ import Footer from '@/components/Footer';
 import { getContent } from '@/lib/content';
 import { getFaq } from '@/lib/faq';
 import type { Locale } from '@/lib/i18n';
+import { buildHomeSchemas } from '@/lib/schema';
 
 // Контент читается из базы ровно один раз за рендер страницы и передаётся
 // секциям пропсами — так секции остаются презентационными, а запрос не
@@ -36,9 +37,12 @@ export default async function HomeSections({ locale }: { locale: Locale }) {
     <>
       <Navbar locale={locale} nav={nav} cta={ui.hero.getInTouch} install={ui.install} />
       <main id="main">
+        {buildHomeSchemas(site, ui, locale).map((schema, i) => (
+          <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        ))}
         <Hero site={site} ui={ui} socials={socials} services={services} />
         <About site={site} ui={ui} />
-        <Services ui={ui} services={services} />
+        <Services ui={ui} services={services} locale={locale} />
         <Skills ui={ui} skills={skills} />
         <Projects ui={ui} projects={projects} />
         <Highlights ui={ui} highlights={highlights} />
@@ -46,7 +50,7 @@ export default async function HomeSections({ locale }: { locale: Locale }) {
         <Faq faq={getFaq(locale)} />
         <Contact site={site} ui={ui} socials={socials} />
       </main>
-      <Footer site={site} ui={ui} />
+      <Footer site={site} ui={ui} locale={locale} />
     </>
   );
 }
