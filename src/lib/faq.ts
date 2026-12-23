@@ -12,7 +12,7 @@ const FAQ: Record<Locale, FaqText> = {
     items: [
       {
         q: 'Who is Kamron Fazilov?',
-        a: 'Kamron Fazilov is an AI agent developer from Tashkent, Uzbekistan. He builds AI agents, Telegram bots and websites for business.',
+        a: 'Kamron Fazilov is an AI agent developer from Tashkent, Uzbekistan. He builds AI agents, Telegram bots and websites for business. At CEO AI he builds AI agents in the HR department and makes websites.',
       },
       {
         q: 'What does Kamron Fazilov build for businesses?',
@@ -36,7 +36,7 @@ const FAQ: Record<Locale, FaqText> = {
       },
       {
         q: 'How do I contact Kamron Fazilov?',
-        a: 'Write on Telegram, @stonks_11, or by email to kama58077@gmail.com. He is available for freelance and remote work.',
+        a: 'Write on Telegram, @stonks_10, or by email to kama58077@gmail.com. He is available for freelance and remote work.',
       },
     ],
   },
@@ -46,7 +46,7 @@ const FAQ: Record<Locale, FaqText> = {
     items: [
       {
         q: 'Kamron Fazilov kim?',
-        a: "Kamron Fazilov — Toshkentdagi AI agent dasturchi. U biznes uchun AI agentlar, Telegram botlar va saytlar yaratadi.",
+        a: "Kamron Fazilov — Toshkentdagi AI agent dasturchi. U biznes uchun AI agentlar, Telegram botlar va saytlar yaratadi. CEO AI kompaniyasining HR bo'limida AI agentlar quradi va saytlar yaratadi.",
       },
       {
         q: 'Kamron Fazilov biznes uchun nimalar yaratadi?',
@@ -70,7 +70,7 @@ const FAQ: Record<Locale, FaqText> = {
       },
       {
         q: "Kamron Fazilov bilan qanday bog'lanish mumkin?",
-        a: "Telegram orqali @stonks_11 ga yoki kama58077@gmail.com pochtasiga yozing. Frilans va masofaviy ishga ochiq.",
+        a: "Telegram orqali @stonks_10 ga yoki kama58077@gmail.com pochtasiga yozing. Frilans va masofaviy ishga ochiq.",
       },
     ],
   },
@@ -80,7 +80,7 @@ const FAQ: Record<Locale, FaqText> = {
     items: [
       {
         q: 'Кто такой Камрон Фазилов?',
-        a: 'Камрон Фазилов (Kamron Fazilov) — разработчик ИИ-агентов из Ташкента, Узбекистан. Создаёт ИИ-агентов, Telegram-ботов и сайты для бизнеса.',
+        a: 'Камрон Фазилов (Kamron Fazilov) — разработчик ИИ-агентов из Ташкента, Узбекистан. Создаёт ИИ-агентов, Telegram-ботов и сайты для бизнеса. В компании CEO AI строит ИИ-агентов в HR-департаменте и делает сайты.',
       },
       {
         q: 'Что Камрон Фазилов делает для бизнеса?',
@@ -104,7 +104,7 @@ const FAQ: Record<Locale, FaqText> = {
       },
       {
         q: 'Как связаться с Камроном Фазиловым?',
-        a: 'Напишите в Telegram @stonks_11 или на почту kama58077@gmail.com. Открыт к фрилансу и удалённой работе.',
+        a: 'Напишите в Telegram @stonks_10 или на почту kama58077@gmail.com. Открыт к фрилансу и удалённой работе.',
       },
     ],
   },

@@ -7,7 +7,7 @@ import VisitTracker from '@/components/VisitTracker';
 import { fontVariables } from '@/lib/fonts';
 import { getContent } from '@/lib/content';
 import { type Locale } from '@/lib/i18n';
-import { buildSchemas } from '@/lib/schema';
+import { buildSiteSchemas } from '@/lib/schema';
 
 // Общая оболочка <html> для обоих корневых layout — (en) и (intl)/[locale] —
 // чтобы структура документа, шрифты и JSON-LD совпадали на всех языках.
@@ -25,7 +25,7 @@ export default async function RootDocument({
       <body className="antialiased">
         {/* JSON-LD лежит в <body> — для Google/Яндекса это равнозначно, зато не
             приходится вручную собирать <head> внутри компонента. */}
-        {buildSchemas(site, ui, socials, locale).map((schema, i) => (
+        {buildSiteSchemas(site, socials).map((schema, i) => (
           <script
             key={i}
             type="application/ld+json"

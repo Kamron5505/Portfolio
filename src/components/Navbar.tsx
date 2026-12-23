@@ -8,7 +8,8 @@ import { LOCALES, type Locale } from '@/lib/i18n';
 type NavItem = { label: string; href: string };
 type InstallText = { button: string; iosHint: string };
 
-const localeHref = (locale: Locale) => (locale === 'en' ? '/' : `/${locale}`);
+// path — the current page below the language root; empty on the home page.
+const localeHref = (locale: Locale, path: string) => (locale === 'en' ? path || '/' : `/${locale}${path}`);
 
 // Полные названия языков: код «uz» сам по себе не читается скринридером как
 // язык, поэтому он уходит в aria-label, а на экране остаётся короткая метка.
@@ -18,7 +19,7 @@ const LOCALE_NAMES: Record<Locale, string> = {
   ru: 'Русский',
 };
 
-function LocaleSwitcher({ current, className }: { current: Locale; className?: string }) {
+function LocaleSwitcher({ current, path, className }: { current: Locale; path: string; className?: string }) {
   return (
     <ul
       aria-label="Language"
@@ -41,7 +42,7 @@ function LocaleSwitcher({ current, className }: { current: Locale; className?: s
             // клиентский переход между ними всё равно превратится в полную
             // перезагрузку, зато краулер видит честную ссылку.
             <a
-              href={localeHref(l)}
+              href={localeHref(l, path)}
               hrefLang={l}
               lang={l}
               aria-label={LOCALE_NAMES[l]}
@@ -61,11 +62,13 @@ export default function Navbar({
   nav,
   cta,
   install,
+  path = '',
 }: {
   locale: Locale;
   nav: NavItem[];
   cta: string;
   install: InstallText;
+  path?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -81,6 +84,8 @@ export default function Navbar({
   // Подсветка активного пункта — «пилюля» как на слайдах референса.
   useEffect(() => {
     const sections = nav
+      // Off the home page the items are links to another page, not selectors.
+      .filter((n) => n.href.startsWith('#'))
       .map((n) => document.querySelector<HTMLElement>(n.href))
       .filter((el): el is HTMLElement => Boolean(el));
     if (sections.length === 0) return;
@@ -141,7 +146,7 @@ export default function Navbar({
         <div className="hidden items-center gap-5 lg:flex">
           {/* Кнопка сама скрывается там, где установка невозможна или уже сделана. */}
           <InstallPWA label={install.button} iosHint={install.iosHint} />
-          <LocaleSwitcher current={locale} />
+          <LocaleSwitcher current={locale} path={path} />
           <a
             href="#contact"
             className="rounded-full border border-accent/60 px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-accent transition-colors hover:bg-accent hover:text-bg"
@@ -151,7 +156,7 @@ export default function Navbar({
         </div>
 
         <div className="flex items-center gap-4 lg:hidden">
-          <LocaleSwitcher current={locale} />
+          <LocaleSwitcher current={locale} path={path} />
           <button
             type="button"
             className="text-ink"
