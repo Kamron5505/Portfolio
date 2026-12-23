@@ -45,6 +45,7 @@ function personSchema(site: SiteInfo, socials: SocialItem[]) {
         }
       : undefined,
     jobTitle: [JOB, 'Telegram Bot Developer', 'Web Developer'],
+    worksFor: { '@type': 'Organization', '@id': 'https://www.ceo-ai.uz/#org', name: 'CEO AI', url: 'https://www.ceo-ai.uz/' },
     description: `${site.name} — ${JOB} based in ${site.location}. Builds AI agents, Telegram bots and websites for business.`,
     email: `mailto:${site.email}`,
     knowsAbout: ['AI agents', 'Business process automation', 'Telegram bots', 'Web development', ...SKILLS.flatMap((g) => g.items)],

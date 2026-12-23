@@ -14,7 +14,7 @@ const en: AnswerPages = {
       description:
         'Kamron Fazilov builds AI agents for businesses in Tashkent: the agent talks to clients in Telegram, fills in the request with them and notifies you.',
       h1: 'AI agent developer in Tashkent',
-      lead: 'I am Kamron Fazilov, an AI agent developer in Tashkent, Uzbekistan. I build agents that talk to your clients inside a Telegram bot, fill in the request form with them and send you the details. To discuss a task, write to me on Telegram at @stonks_11 or to kama58077@gmail.com.',
+      lead: 'I am Kamron Fazilov, an AI agent developer in Tashkent, Uzbekistan. I build agents that talk to your clients inside a Telegram bot, fill in the request form with them and send you the details. To discuss a task, write to me on Telegram at @stonks_10 or to kama58077@gmail.com.',
       service: {
         name: 'AI agent development in Tashkent',
         type: 'AI agent development',
@@ -38,6 +38,10 @@ const en: AnswerPages = {
           p: [
             'Claude, GPT, Gemini, DeepSeek or an open-source LLM. I pick it for the task and the budget once the task is clear. I work with Claude Code and Codex every day and ship with Node.js, Python, Next.js and the Telegram Bot API, so the agent ends up inside a working product.',
           ],
+        },
+        {
+          q: "What do I do at CEO AI?",
+          p: ["I build AI agents in the HR department of CEO AI, a Tashkent company that makes AI agents for business, and I make websites there. The company site is in the project list below."],
         },
       ],
       work: {
@@ -78,7 +82,7 @@ const en: AnswerPages = {
       description:
         'Telegram bots for orders, bookings, payments and support, with an admin panel and a database. Built by Kamron Fazilov, a developer in Tashkent.',
       h1: 'Telegram bot developer in Tashkent',
-      lead: 'I am Kamron Fazilov, a Telegram bot developer in Tashkent, Uzbekistan. I build bots for orders, bookings, payments and support, with an admin panel, a database and a clear path for the user. If needed, an AI agent goes inside the bot. Contact me on Telegram, @stonks_11, or by email.',
+      lead: 'I am Kamron Fazilov, a Telegram bot developer in Tashkent, Uzbekistan. I build bots for orders, bookings, payments and support, with an admin panel, a database and a clear path for the user. If needed, an AI agent goes inside the bot. Contact me on Telegram, @stonks_10, or by email.',
       service: {
         name: 'Telegram bot development in Tashkent',
         type: 'Telegram bot development',
@@ -141,7 +145,7 @@ const en: AnswerPages = {
       description:
         'Landing pages, corporate websites and online stores by Kamron Fazilov, a web developer in Tashkent. React and Next.js, with live projects you can open.',
       h1: 'Web developer in Tashkent',
-      lead: 'I am Kamron Fazilov, a web developer from Tashkent, Uzbekistan. I make landing pages, corporate websites and online stores that load fast, work on any phone and turn visitors into requests. I work with React, Next.js and TypeScript. Write to me on Telegram, @stonks_11, or to kama58077@gmail.com.',
+      lead: 'I am Kamron Fazilov, a web developer from Tashkent, Uzbekistan. I make landing pages, corporate websites and online stores that load fast, work on any phone and turn visitors into requests. I work with React, Next.js and TypeScript. Write to me on Telegram, @stonks_10, or to kama58077@gmail.com.',
       service: {
         name: 'Website development in Tashkent',
         type: 'Web development',
@@ -208,7 +212,7 @@ const en: AnswerPages = {
       description:
         'How to choose a developer in Tashkent for a site, bot or AI agent: check live projects, code, access rights and support, then compare offers fairly.',
       h1: 'How to choose a developer in Tashkent',
-      lead: 'I am Kamron Fazilov, a developer in Tashkent, and this is the checklist I would use before hiring anyone, me included. Open live projects, ask who will own the domain and the code, agree on support and compare offers line by line. My Telegram for questions is @stonks_11.',
+      lead: 'I am Kamron Fazilov, a developer in Tashkent, and this is the checklist I would use before hiring anyone, me included. Open live projects, ask who will own the domain and the code, agree on support and compare offers line by line. My Telegram for questions is @stonks_10.',
       service: {
         name: 'Website, Telegram bot and AI agent development in Tashkent',
         type: 'Software development',

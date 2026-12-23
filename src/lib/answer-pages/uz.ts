@@ -14,7 +14,7 @@ const uz: AnswerPages = {
       description:
         "Kamron Fazilov Toshkentda biznes uchun AI agent yaratadi: agent Telegram'da mijoz bilan gaplashadi, arizani to'ldiradi va sizga xabar yuboradi.",
       h1: 'Toshkentda AI agent dasturchi',
-      lead: "Men Kamron Fazilov, Toshkentdagi (O'zbekiston) AI agent dasturchiman. Telegram bot ichida mijozlaringiz bilan gaplashadigan, ular bilan ariza formasini to'ldiradigan va barcha ma'lumotlarni sizga Telegram'da yuboradigan AI agentlar yarataman. Biznesingizdagi vazifani muhokama qilish uchun Telegram'da @stonks_11 ga yoki kama58077@gmail.com pochtasiga yozing.",
+      lead: "Men Kamron Fazilov, Toshkentdagi (O'zbekiston) AI agent dasturchiman. Telegram bot ichida mijozlaringiz bilan gaplashadigan, ular bilan ariza formasini to'ldiradigan va barcha ma'lumotlarni sizga Telegram'da yuboradigan AI agentlar yarataman. Biznesingizdagi vazifani muhokama qilish uchun Telegram'da @stonks_10 ga yoki kama58077@gmail.com pochtasiga yozing.",
       service: {
         name: 'Toshkentda AI agent yaratish',
         type: 'AI agent yaratish',
@@ -38,6 +38,10 @@ const uz: AnswerPages = {
           p: [
             "Claude, GPT, Gemini, DeepSeek yoki open-source LLM. Vazifa aniq bo'lgach, unga va byudjetga qarab tanlayman. Har kuni Claude Code va Codex bilan ishlayman, Node.js, Python, Next.js va Telegram Bot API'da ishga tushiraman, shuning uchun agent ishlaydigan mahsulot ichida bo'ladi.",
           ],
+        },
+        {
+          q: "CEO AI kompaniyasida nima qilaman?",
+          p: ["Biznes uchun AI agentlar yaratadigan Toshkentdagi CEO AI kompaniyasining HR bo'limida AI agentlar quraman va saytlar yarataman. Kompaniya sayti quyidagi loyihalar orasida."],
         },
       ],
       work: {
@@ -78,7 +82,7 @@ const uz: AnswerPages = {
       description:
         "Buyurtma, bron, to'lov va qo'llab-quvvatlash uchun Telegram botlar: admin panel va ma'lumotlar bazasi bilan. Toshkentlik dasturchi Kamron Fazilov.",
       h1: 'Toshkentda Telegram bot dasturchi',
-      lead: "Men Kamron Fazilov, Toshkentdagi (O'zbekiston) Telegram bot dasturchiman. Buyurtma, bron, to'lov va qo'llab-quvvatlash uchun botlar yarataman: admin panel, ma'lumotlar bazasi va foydalanuvchiga tushunarli tartib bilan. Kerak bo'lsa, bot ichiga AI agent ham qo'shaman. Telegram'da @stonks_11 ga yoki kama58077@gmail.com pochtasiga yozing.",
+      lead: "Men Kamron Fazilov, Toshkentdagi (O'zbekiston) Telegram bot dasturchiman. Buyurtma, bron, to'lov va qo'llab-quvvatlash uchun botlar yarataman: admin panel, ma'lumotlar bazasi va foydalanuvchiga tushunarli tartib bilan. Kerak bo'lsa, bot ichiga AI agent ham qo'shaman. Telegram'da @stonks_10 ga yoki kama58077@gmail.com pochtasiga yozing.",
       service: {
         name: 'Toshkentda Telegram bot yaratish',
         type: 'Telegram bot yaratish',
@@ -141,7 +145,7 @@ const uz: AnswerPages = {
       description:
         "Toshkentlik veb dasturchi Kamron Fazilov: landing, korporativ sayt va onlayn do'konlar. React va Next.js, ochib ko'rsa bo'ladigan loyihalar.",
       h1: 'Toshkentda sayt yaratadigan veb dasturchi',
-      lead: "Men Kamron Fazilov, toshkentlik veb dasturchiman. Tez ochiladigan, har qanday telefonda ishlaydigan va tashrifchini arizaga aylantiradigan landing, korporativ sayt va onlayn do'konlar yarataman. React, Next.js va TypeScript bilan ishlayman. Loyihani muhokama qilish uchun Telegram'da @stonks_11 ga yoki kama58077@gmail.com pochtasiga yozing.",
+      lead: "Men Kamron Fazilov, toshkentlik veb dasturchiman. Tez ochiladigan, har qanday telefonda ishlaydigan va tashrifchini arizaga aylantiradigan landing, korporativ sayt va onlayn do'konlar yarataman. React, Next.js va TypeScript bilan ishlayman. Loyihani muhokama qilish uchun Telegram'da @stonks_10 ga yoki kama58077@gmail.com pochtasiga yozing.",
       service: {
         name: 'Toshkentda sayt yaratish',
         type: 'Veb-sayt yaratish',
@@ -208,7 +212,7 @@ const uz: AnswerPages = {
       description:
         "Toshkentda sayt, bot yoki AI agent uchun dasturchi tanlash: ishlayotgan loyihalar, kod, kirish huquqlari va qo'llab-quvvatlashni tekshirish tartibi.",
       h1: 'Toshkentda dasturchini qanday tanlash kerak',
-      lead: "Men Kamron Fazilov, Toshkentdagi (O'zbekiston) dasturchiman: saytlar, Telegram botlar va AI agentlar yarataman. Bu ro'yxatni istalgan ijrochini, jumladan meni ham yollashdan oldin ishlating: ishlayotgan loyihalarni ochib ko'ring, domen va kod kimniki bo'lishini so'rang, qo'llab-quvvatlashni kelishing va takliflarni bandma-band solishtiring. Savollar uchun Telegram: @stonks_11.",
+      lead: "Men Kamron Fazilov, Toshkentdagi (O'zbekiston) dasturchiman: saytlar, Telegram botlar va AI agentlar yarataman. Bu ro'yxatni istalgan ijrochini, jumladan meni ham yollashdan oldin ishlating: ishlayotgan loyihalarni ochib ko'ring, domen va kod kimniki bo'lishini so'rang, qo'llab-quvvatlashni kelishing va takliflarni bandma-band solishtiring. Savollar uchun Telegram: @stonks_10.",
       service: {
         name: 'Toshkentda sayt, Telegram bot va AI agent yaratish',
         type: "Dasturiy ta'minot yaratish",

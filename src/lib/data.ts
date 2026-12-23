@@ -71,7 +71,7 @@ export const SITE = {
 } as const;
 
 export const SOCIALS = [
-  { label: 'Telegram', handle: '@stonks_11', url: 'https://t.me/stonks_11', icon: 'telegram' },
+  { label: 'Telegram', handle: '@stonks_10', url: 'https://t.me/stonks_10', icon: 'telegram' },
   { label: 'GitHub', handle: 'Kamron5505', url: 'https://github.com/Kamron5505', icon: 'github' },
   {
     label: 'LinkedIn',
