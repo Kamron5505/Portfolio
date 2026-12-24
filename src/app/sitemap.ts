@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { PAGE_SLUGS, PAGE_UPDATED, pageUrl } from '@/lib/answer-pages';
 import { getContent } from '@/lib/content';
 import { LOCALES } from '@/lib/i18n';
+import { PRIVACY_UPDATED, privacyUrl } from '@/lib/privacy';
 
 // Публичных страниц у сайта ровно три — по одной на язык. Всё остальное
 // (/admin, /api, /offline) в карту не попадает намеренно: это либо закрытые,
@@ -50,6 +51,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   }
+
+  pages.push(
+    ...LOCALES.map((l) => ({
+      url: privacyUrl(l),
+      lastModified: new Date(PRIVACY_UPDATED),
+      changeFrequency: 'yearly' as const,
+      priority: 0.3,
+      alternates: { languages: { en: privacyUrl('en'), uz: privacyUrl('uz'), ru: privacyUrl('ru'), 'x-default': privacyUrl('en') } },
+    })),
+  );
 
   // PDF резюме — индексируемый контент: Google показывает PDF по имени.
   // site.cv уже проверен в content.ts: если файла нет, поле пустое и записи
