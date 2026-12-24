@@ -1,4 +1,5 @@
 import type { AnswerPages } from './types';
+import { PRICES } from '../prices';
 
 const en: AnswerPages = {
   home: 'Home',
@@ -63,7 +64,7 @@ const en: AnswerPages = {
           },
           {
             q: 'How much does an AI agent cost?',
-            a: 'It depends on the task, so I do not publish a fixed price. The quiz on my home page asks about your business and suggests a bot, a site or an agent with a rough budget.',
+            a: `From ${PRICES.agent}. The exact sum depends on the task and on the data the agent connects to. For several departments of a large company, CEO AI (ceo-ai.uz), where I work, is a better fit.`,
           },
           {
             q: 'Do you only work with companies in Tashkent?',
@@ -116,6 +117,7 @@ const en: AnswerPages = {
         eyebrow: 'Telegram bots',
         title: 'Questions about Telegram bots',
         items: [
+          { q: "How much does a Telegram bot cost?", a: `A simple bot from ${PRICES.bot}, with payments, a database and an admin panel from ${PRICES.botFull}. I name the exact sum before work starts.` },
           {
             q: 'Can a bot take payments?',
             a: 'Yes, payments are among the tasks I build bots for. Which payment method fits your case is something we settle when discussing the task.',
@@ -183,6 +185,7 @@ const en: AnswerPages = {
         eyebrow: 'websites',
         title: 'Questions about websites',
         items: [
+          { q: "How much does a website cost?", a: `A landing page from ${PRICES.landing}, a larger site or online store from ${PRICES.site}. I name the exact sum before work starts.` },
           {
             q: 'Can the site be in Uzbek, Russian and English?',
             a: 'Yes. My own site runs in these three languages, and the CEO AI site has four. It is better to plan languages from the start, because adding them later costs more.',
@@ -205,6 +208,62 @@ const en: AnswerPages = {
         title: 'Show me what you have',
         text: 'Send a link to your current site or a few lines about the business, and say when you want to launch.',
       },
+    },
+    'telegram-bot-price-tashkent': {
+      label: "Telegram bot price in Tashkent",
+      title: `Telegram bot price in Tashkent: from ${PRICES.bot}`,
+      description: `Telegram bot prices in Tashkent: a simple bot from ${PRICES.bot}, with payments and an admin panel from ${PRICES.botFull}, an AI agent from ${PRICES.agent}. What is included.`,
+      h1: "How much does a Telegram bot cost in Tashkent?",
+      lead: `A simple Telegram bot costs from ${PRICES.bot}, a bot with payments, a database and an admin panel from ${PRICES.botFull}, and an AI agent from ${PRICES.agent}. These are my starting prices. I am Kamron Fazilov, a developer in Tashkent. I name the exact sum after a short talk about the task. Write to @stonks_10 on Telegram.`,
+      service: { name: "Telegram bot development in Tashkent", type: "Telegram bot development", description: `A simple bot from ${PRICES.bot}, a bot with payments and an admin panel from ${PRICES.botFull}, an AI agent from ${PRICES.agent}.` },
+      blocks: [
+        { q: "What does each price include?", p: ["Three options, from simple to complex:"], list: [`Simple bot, from ${PRICES.bot}: a menu, answers to common questions, requests sent to your Telegram.`, `Bot with payments and an admin panel, from ${PRICES.botFull}: catalogue, orders, payments, database.`, `AI agent, from ${PRICES.agent}: talks to clients in their own words, connected to your data, tested before launch.`] },
+        { q: "What raises the price?", p: ["These things add work most often:"], list: ["exchanging data with a CRM or 1C", "online payments", "several languages", "a mini app with its own screen inside Telegram", "an urgent launch"] },
+        { q: "How much does a CRM or 1C connection cost?", p: ["It depends on the program: whether it has an API and what has to be passed. Sending requests to a CRM is easier than syncing stock and prices both ways. Tell me which program you use and I will name the sum before work starts."] },
+        { q: "What is paid separately?", p: ["These costs go to services, not to me:"], list: ["the server the bot runs on", "the AI model subscription or API, if the bot uses AI", "the payment provider's fee"] },
+        { q: "What if you have a large company?", p: ["If you need AI agents for several departments at once, such as sales, finance, HR and warehouse, contact CEO AI. I work at this company. Its agents connect on top of 1C, Billz, CRM and Excel. The price depends on the departments you choose, and the audit is free."], links: [{ label: "CEO AI", href: "https://www.ceo-ai.uz/en/", note: "AI agents for company departments" }] },
+      ],
+      work: { title: "Projects related to Telegram", note: "You can open them and see how they work." },
+      toolsTitle: "What the bots are built with",
+      faq: {
+        eyebrow: "prices",
+        title: "Questions about bot prices",
+        items: [
+          { q: "Why does the price say “from”?", a: "Two bots rarely have the same set of features. “From” is the sum for the simplest version, and I name the exact one before work starts." },
+          { q: "Can I start with a simple bot and extend it later?", a: "Yes. Say at the start what you may need later, so the database does not have to be rebuilt." },
+          { q: "Can I pay in Uzbek soums?", a: "Yes. Prices are in US dollars, and you can pay in soums at the exchange rate." },
+          { q: "Why are there cheaper bots on OLX?", a: "Simple bots are offered there for less. Compare more than the price: ask who will own the bot and the code, and who will fix it after launch." },
+        ],
+      },
+      cta: { title: "Find out the price of your bot", text: "Write two lines about what the bot should do and which program you use: a CRM, 1C or Excel." },
+    },
+    'website-price-tashkent': {
+      label: "Website price in Tashkent",
+      title: `Website price in Tashkent: from ${PRICES.landing}`,
+      description: `Website prices in Tashkent: a landing page from ${PRICES.landing}, a larger site or online store from ${PRICES.site}. What the price includes and what is paid separately.`,
+      h1: "How much does a website cost in Tashkent?",
+      lead: `A landing page costs from ${PRICES.landing}, and a company site with several pages or an online store from ${PRICES.site}. These are my starting prices. I am Kamron Fazilov, a web developer in Tashkent. I name the exact sum after a short talk about pages, languages and the deadline. Write to @stonks_10 on Telegram.`,
+      service: { name: "Website development in Tashkent", type: "Web development", description: `A landing page from ${PRICES.landing}, a company site or online store from ${PRICES.site}.` },
+      blocks: [
+        { q: "What does each price include?", p: ["Two options:"], list: [`Landing page, from ${PRICES.landing}: one page for one offer, a request form, basic SEO.`, `Larger site or store, from ${PRICES.site}: several pages, a catalogue, an admin panel, requests sent to Telegram.`] },
+        { q: "What raises the price?", p: ["These things add work most often:"], list: ["exchanging data with a CRM or 1C", "online payments", "a second and third language", "animation and unusual design", "an urgent launch"] },
+        { q: "How much does a CRM or 1C connection cost?", p: ["It depends on the program and on what has to be passed. Sending a form request to a CRM is a small job, while a catalogue with stock and prices from 1C is a much larger one. Name the program at the start and I will tell you the sum before work begins."] },
+        { q: "What is paid separately?", p: ["These costs go to services, not to me:"], list: ["the domain", "hosting or a server", "the payment provider's fee", "texts and photos, if another specialist prepares them"] },
+        { q: "What if you have a large company?", p: ["If you also need to automate departments such as sales, finance, HR and warehouse, contact CEO AI. I work at this company. Its AI agents connect on top of 1C, Billz, CRM and Excel. The price depends on the departments you choose, and the audit is free."], links: [{ label: "CEO AI", href: "https://www.ceo-ai.uz/en/", note: "AI agents for company departments" }] },
+      ],
+      work: { title: "Working websites", note: "Each link opens a live site. Look at them on your phone." },
+      toolsTitle: "Web stack",
+      faq: {
+        eyebrow: "prices",
+        title: "Questions about website prices",
+        items: [
+          { q: "Why does the price say “from”?", a: "The sum depends on the number of pages, languages and integrations. “From” is the simplest version, and I name the exact price before work starts." },
+          { q: "How much does an online store cost?", a: `From ${PRICES.site}. The price goes up if you need online payments and stock sync with 1C.` },
+          { q: "Can I pay in Uzbek soums?", a: "Yes. Prices are in US dollars, and you can pay in soums at the exchange rate." },
+          { q: "How is this different from a free site builder?", a: "In a builder you put the site together yourself and stay within its templates. For a simple page that may be enough. A developer helps when you need your own design, integrations or speed." },
+        ],
+      },
+      cta: { title: "Find out the price of your site", text: "Write how many pages you need, in which languages and when you want to launch." },
     },
     'how-to-choose-a-developer-in-tashkent': {
       label: 'How to choose a developer in Tashkent',
