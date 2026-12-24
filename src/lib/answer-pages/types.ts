@@ -4,6 +4,8 @@ export const PAGE_SLUGS = [
   'ai-agent-developer-tashkent',
   'telegram-bot-developer-tashkent',
   'web-developer-tashkent',
+  'telegram-bot-price-tashkent',
+  'website-price-tashkent',
   'how-to-choose-a-developer-in-tashkent',
 ] as const;
 export type PageSlug = (typeof PAGE_SLUGS)[number];

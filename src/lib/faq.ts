@@ -1,4 +1,5 @@
 import type { Locale } from './i18n';
+import { PRICES } from './prices';
 
 // Questions and answers of the FAQ section. The visible text, the FAQPage schema and llms.txt all read
 // from here, so they cannot drift apart. Only facts that the site already states: no promises, no prices.
@@ -32,7 +33,7 @@ const FAQ: Record<Locale, FaqText> = {
       },
       {
         q: 'How much does an AI agent, a bot or a website cost?',
-        a: 'It depends on the task. Answer the questions in the quiz on this site and the assistant will suggest what fits, a bot, a site or an agent, with a rough budget.',
+        a: `Starting prices: a Telegram bot from ${PRICES.bot}, a landing page from ${PRICES.landing}, a larger site from ${PRICES.site}, an AI agent from ${PRICES.agent}. The exact sum depends on the task and is named before work starts.`,
       },
       {
         q: 'How do I contact Kamron Fazilov?',
@@ -66,7 +67,7 @@ const FAQ: Record<Locale, FaqText> = {
       },
       {
         q: 'AI agent, bot yoki sayt qancha turadi?',
-        a: "Narx vazifaga bog'liq. Saytdagi kviz savollariga javob bering — yordamchi bot, sayt yoki agentdan qaysi biri mosligini va taxminiy byudjetni aytadi.",
+        a: `Boshlang'ich narxlar: Telegram bot ${PRICES.bot} dan, landing ${PRICES.landing} dan, katta sayt ${PRICES.site} dan, AI agent ${PRICES.agent} dan. Aniq summa vazifaga bog'liq va ish boshlanishidan oldin aytiladi.`,
       },
       {
         q: "Kamron Fazilov bilan qanday bog'lanish mumkin?",
@@ -100,7 +101,7 @@ const FAQ: Record<Locale, FaqText> = {
       },
       {
         q: 'Сколько стоит ИИ-агент, бот или сайт?',
-        a: 'Зависит от задачи. Ответьте на вопросы квиза на сайте: ассистент подскажет, что подойдёт — бот, сайт или агент, — и назовёт примерный бюджет.',
+        a: `Начальные цены: Telegram-бот от ${PRICES.bot}, лендинг от ${PRICES.landing}, большой сайт от ${PRICES.site}, ИИ-агент от ${PRICES.agent}. Точная сумма зависит от задачи и называется до начала работы.`,
       },
       {
         q: 'Как связаться с Камроном Фазиловым?',

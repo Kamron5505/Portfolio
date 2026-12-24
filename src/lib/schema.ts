@@ -2,6 +2,7 @@ import type { SiteInfo, SocialItem, UiText } from './content';
 import { SKILLS } from './data';
 import { getAnswerPages, pageUrl, PAGE_UPDATED, type PageSlug } from './answer-pages';
 import { getFaq } from './faq';
+import { PRICES } from './prices';
 import { localeUrl, LOCALES, type Locale } from './i18n';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -167,6 +168,12 @@ export function buildHomeSchemas(site: SiteInfo, ui: UiText, locale: Locale) {
   return [profilePageSchema(site, ui, locale), breadcrumbSchema(site, ui, locale), faqSchema(site, locale)];
 }
 
+// Starting prices on the price pages, as «from» (minPrice) offers.
+const PAGE_OFFERS: Partial<Record<PageSlug, (keyof typeof PRICES)[]>> = {
+  'telegram-bot-price-tashkent': ['bot', 'botFull', 'agent'],
+  'website-price-tashkent': ['landing', 'site'],
+};
+
 export function buildPageSchemas(site: SiteInfo, locale: Locale, slug: PageSlug) {
   const text = getAnswerPages(locale);
   const page = text.pages[slug];
@@ -187,6 +194,13 @@ export function buildPageSchemas(site: SiteInfo, locale: Locale, slug: PageSlug)
         { '@type': 'City', name: 'Tashkent' },
         { '@type': 'Country', name: 'Uzbekistan' },
       ],
+      ...(PAGE_OFFERS[slug] && {
+        offers: PAGE_OFFERS[slug].map((key) => ({
+          '@type': 'Offer',
+          url,
+          priceSpecification: { '@type': 'PriceSpecification', minPrice: Number(PRICES[key].slice(1)), priceCurrency: 'USD' },
+        })),
+      }),
     },
     {
       '@context': 'https://schema.org',

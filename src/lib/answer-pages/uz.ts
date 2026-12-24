@@ -1,4 +1,5 @@
 import type { AnswerPages } from './types';
+import { PRICES } from '../prices';
 
 const uz: AnswerPages = {
   home: 'Bosh sahifa',
@@ -63,7 +64,7 @@ const uz: AnswerPages = {
           },
           {
             q: 'AI agent qancha turadi?',
-            a: "Narx vazifaga bog'liq, shuning uchun tayyor narx e'lon qilmayman. Bosh sahifadagi kviz biznesingiz haqida so'raydi va bot, sayt yoki agentni taxminiy byudjet bilan taklif qiladi.",
+            a: `${PRICES.agent} dan. Aniq summa vazifaga va agent qaysi ma'lumotlarga ulanishiga bog'liq. Katta kompaniyaning bir nechta bo'limi uchun men ishlaydigan CEO AI (ceo-ai.uz) mos keladi.`,
           },
           {
             q: 'Faqat Toshkentdagi kompaniyalar bilan ishlaysizmi?',
@@ -116,6 +117,7 @@ const uz: AnswerPages = {
         eyebrow: 'Telegram botlar',
         title: "Telegram botlar bo'yicha savollar",
         items: [
+          { q: "Telegram bot qancha turadi?", a: `Oddiy bot ${PRICES.bot} dan, to'lov, baza va admin panelli bot ${PRICES.botFull} dan. Aniq summani ish boshlanishidan oldin aytaman.` },
           {
             q: "Bot to'lov qabul qila oladimi?",
             a: "Ha, to'lov men bot yaratadigan vazifalardan biri. Sizga qaysi to'lov usuli mosligini vazifani muhokama qilganda hal qilamiz.",
@@ -183,6 +185,7 @@ const uz: AnswerPages = {
         eyebrow: 'saytlar',
         title: "Saytlar bo'yicha savollar",
         items: [
+          { q: "Sayt qancha turadi?", a: `Landing ${PRICES.landing} dan, katta sayt yoki onlayn do'kon ${PRICES.site} dan. Aniq summani ish boshlanishidan oldin aytaman.` },
           {
             q: "Sayt o'zbek, rus va ingliz tillarida bo'la oladimi?",
             a: "Ha. O'zimning saytim shu uch tilda ishlaydi, CEO AI saytida esa to'rtta til bor. Tillarni boshidan rejalashtirgan ma'qul, keyin qo'shish qimmatroq tushadi.",
@@ -205,6 +208,62 @@ const uz: AnswerPages = {
         title: "Hozir nimangiz borligini ko'rsating",
         text: 'Joriy sayt havolasini yoki biznes haqida bir necha qator yuboring va qachon ishga tushirmoqchi ekaningizni ayting.',
       },
+    },
+    'telegram-bot-price-tashkent': {
+      label: "Telegram bot yaratish narxi",
+      title: `Telegram bot yaratish narxi Toshkentda: ${PRICES.bot} dan`,
+      description: `Telegram bot yaratish narxi: oddiy bot ${PRICES.bot} dan, to'lov va admin panelli bot ${PRICES.botFull} dan, AI agent ${PRICES.agent} dan. Nima kiradi, nima alohida.`,
+      h1: "Telegram bot yaratish narxi",
+      lead: `Oddiy Telegram bot ${PRICES.bot} dan, to'lov, ma'lumotlar bazasi va admin panelli bot ${PRICES.botFull} dan, AI agent ${PRICES.agent} dan boshlanadi. Bular mening boshlang'ich narxlarim. Men Kamron Fazilov, toshkentlik dasturchiman. Aniq summani vazifa haqida qisqa suhbatdan keyin aytaman. Telegram'da @stonks_10 ga yozing, bot nima qilishi kerakligini ayting.`,
+      service: { name: "Toshkentda Telegram bot yaratish", type: "Telegram bot yaratish", description: `Oddiy bot ${PRICES.bot} dan, to'lov va admin panelli bot ${PRICES.botFull} dan, AI agent ${PRICES.agent} dan.` },
+      blocks: [
+        { q: "Har bir narxga nima kiradi?", p: ["Uch variant, oddiydan murakkabga:"], list: [`Oddiy bot, ${PRICES.bot} dan: menyu, ko'p so'raladigan savollarga javob, arizalar Telegram'ingizga keladi.`, `To'lov va admin panelli bot, ${PRICES.botFull} dan: katalog, buyurtmalar, to'lov, ma'lumotlar bazasi.`, `AI agent, ${PRICES.agent} dan: mijoz bilan oddiy tilda gaplashadi, ma'lumotlaringizga ulanadi, ishga tushishdan oldin tekshiriladi.`] },
+        { q: "Narxni nima oshiradi?", p: ["Ko'pincha ish shu narsalar sabab ko'payadi:"], list: ["CRM yoki 1C bilan ma'lumot almashish", "onlayn to'lov", "bir nechta til", "Telegram ichida alohida ekranli mini app", "shoshilinch ishga tushirish"] },
+        { q: "CRM yoki 1C ulash qancha turadi?", p: ["Bu dasturga bog'liq: uning API'si bormi va qaysi ma'lumot uzatiladi. Arizani CRM'ga yuborish osonroq, qoldiq va narxlarni ikki tomonga almashish esa ko'proq ish. Qaysi dasturdan foydalanishingizni ayting, summani ish boshlanishidan oldin aytaman."] },
+        { q: "Nima alohida to'lanadi?", p: ["Bu xarajatlar menga emas, xizmatlarga to'lanadi:"], list: ["bot ishlaydigan server", "botda AI bo'lsa, AI model obunasi yoki API", "to'lov tizimi komissiyasi"] },
+        { q: "Kompaniyangiz katta bo'lsa-chi?", p: ["AI agentlar bir nechta bo'limga birdan kerak bo'lsa, masalan sotuv, moliya, HR va omborga, CEO AI'ga murojaat qiling. Men shu kompaniyada ishlayman. Uning agentlari 1C, Billz, CRM va Excel ustiga ulanadi. Narx tanlangan bo'limlarga bog'liq, audit esa bepul."], links: [{ label: "CEO AI", href: "https://www.ceo-ai.uz/", note: "kompaniya bo'limlari uchun AI agentlar" }] },
+      ],
+      work: { title: "Telegram bilan bog'liq loyihalar", note: "Ularni ochib, qanday ishlashini ko'rishingiz mumkin." },
+      toolsTitle: "Botlar nimada yaratiladi",
+      faq: {
+        eyebrow: "narxlar",
+        title: "Bot narxi haqida savollar",
+        items: [
+          { q: "Nega narx «dan» deb yozilgan?", a: "Chunki ikki botning vazifasi kamdan-kam bir xil bo'ladi. «Dan» eng oddiy variant narxi, aniq summani ish boshlanishidan oldin aytaman." },
+          { q: "Oddiy botdan boshlab, keyin kengaytirsa bo'ladimi?", a: "Ha. Keyinchalik nima kerak bo'lishi mumkinligini boshida ayting, shunda ma'lumotlar bazasini qayta qilishga to'g'ri kelmaydi." },
+          { q: "So'mda to'lasa bo'ladimi?", a: "Ha, narxlar dollarda ko'rsatilgan, kurs bo'yicha so'mda to'lashingiz mumkin." },
+          { q: "Nega OLX'da arzonroq botlar bor?", a: "U yerda oddiy botlar kamroq summaga ham uchraydi. Faqat narxni solishtirmang: bot va kod kimning nomida bo'lishini, keyin kim tuzatishini ham so'rang." },
+        ],
+      },
+      cta: { title: "Botingiz narxini biling", text: "Bot nima qilishi kerakligini va qaysi dasturdan foydalanishingizni ikki qatorda yozing: CRM, 1C yoki Excel." },
+    },
+    'website-price-tashkent': {
+      label: "Sayt yaratish narxi",
+      title: `Sayt yaratish narxi Toshkentda: ${PRICES.landing} dan`,
+      description: `Sayt yaratish narxi Toshkentda: landing ${PRICES.landing} dan, katta sayt yoki onlayn do'kon ${PRICES.site} dan. Narxga nima kiradi va nima alohida to'lanadi.`,
+      h1: "Sayt yaratish narxi Toshkentda",
+      lead: `Landing ${PRICES.landing} dan, bir necha sahifali korporativ sayt yoki onlayn do'kon ${PRICES.site} dan boshlanadi. Bular mening boshlang'ich narxlarim. Men Kamron Fazilov, toshkentlik veb dasturchiman. Aniq summani sahifalar, tillar va muddat haqida qisqa suhbatdan keyin aytaman. Loyihangiz haqida Telegram'da @stonks_10 ga yozing.`,
+      service: { name: "Toshkentda sayt yaratish", type: "Veb-sayt yaratish", description: `Landing ${PRICES.landing} dan, korporativ sayt yoki onlayn do'kon ${PRICES.site} dan.` },
+      blocks: [
+        { q: "Har bir narxga nima kiradi?", p: ["Ikki variant:"], list: [`Landing, ${PRICES.landing} dan: bitta taklif uchun bitta sahifa, ariza formasi, asosiy SEO.`, `Katta sayt yoki do'kon, ${PRICES.site} dan: bir necha sahifa, katalog, admin panel, arizalar Telegram'ga.`] },
+        { q: "Narxni nima oshiradi?", p: ["Ko'pincha ish shu narsalar sabab ko'payadi:"], list: ["CRM yoki 1C bilan ma'lumot almashish", "onlayn to'lov", "ikkinchi va uchinchi til", "animatsiya va noodatiy dizayn", "shoshilinch ishga tushirish"] },
+        { q: "CRM yoki 1C ulash qancha turadi?", p: ["Bu dasturga va qaysi ma'lumot uzatilishiga bog'liq. Formadagi arizani CRM'ga yuborish kichik ish, 1C'dan qoldiq va narxlari bilan katalog olish esa ancha katta ish. Dastur nomini boshida ayting, summani ish boshlanishidan oldin aytaman."] },
+        { q: "Nima alohida to'lanadi?", p: ["Bu xarajatlar menga emas, xizmatlarga to'lanadi:"], list: ["domen", "hosting yoki server", "to'lov tizimi komissiyasi", "matn va suratlar, agar ularni boshqa mutaxassis tayyorlasa"] },
+        { q: "Kompaniyangiz katta bo'lsa-chi?", p: ["Saytdan tashqari bo'limlarni ham avtomatlashtirish kerak bo'lsa, masalan sotuv, moliya, HR va omborni, CEO AI'ga murojaat qiling. Men shu kompaniyada ishlayman. Uning AI agentlari 1C, Billz, CRM va Excel ustiga ulanadi. Narx tanlangan bo'limlarga bog'liq, audit esa bepul."], links: [{ label: "CEO AI", href: "https://www.ceo-ai.uz/", note: "kompaniya bo'limlari uchun AI agentlar" }] },
+      ],
+      work: { title: "Ishlab turgan saytlar", note: "Har bir havola ishlab turgan saytni ochadi. Ularni o'z telefoningizda ko'ring." },
+      toolsTitle: "Veb texnologiyalar",
+      faq: {
+        eyebrow: "narxlar",
+        title: "Sayt narxi haqida savollar",
+        items: [
+          { q: "Nega narx «dan» deb yozilgan?", a: "Summa sahifalar, tillar va integratsiyalar soniga bog'liq. «Dan» eng oddiy variant narxi, aniq summani ish boshlanishidan oldin aytaman." },
+          { q: "Onlayn do'kon qancha turadi?", a: `${PRICES.site} dan. Onlayn to'lov va 1C bilan qoldiq almashish kerak bo'lsa, narx oshadi.` },
+          { q: "So'mda to'lasa bo'ladimi?", a: "Ha, narxlar dollarda ko'rsatilgan, kurs bo'yicha so'mda to'lashingiz mumkin." },
+          { q: "Bepul konstruktordan farqi nimada?", a: "Konstruktorda saytni o'zingiz yig'asiz va uning shablonlari bilan cheklanasiz. Oddiy sahifaga bu yetishi mumkin. O'z dizayningiz, integratsiya yoki tezlik muhim bo'lsa, dasturchi kerak bo'ladi." },
+        ],
+      },
+      cta: { title: "Saytingiz narxini biling", text: "Nechta sahifa, qaysi tillarda va qachonga kerakligini yozing." },
     },
     'how-to-choose-a-developer-in-tashkent': {
       label: 'Toshkentda dasturchini qanday tanlash',

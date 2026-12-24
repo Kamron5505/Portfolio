@@ -21,7 +21,7 @@ export const pageUrl = (locale: Locale, slug: PageSlug) => `${localeUrl(locale, 
 export const pageLinks = (locale: Locale) =>
   PAGE_SLUGS.map((slug) => ({ slug, href: pagePath(locale, slug), label: TEXT[locale].pages[slug].label }));
 
-export const PAGE_UPDATED = '2026-12-23';
+export const PAGE_UPDATED = '2026-12-24';
 
 // Projects (names from PROJECTS in data.ts) and tools shown on each page.
 export const PAGE_WORK: Record<PageSlug, { projects: string[]; tools: string[] }> = {
@@ -34,6 +34,14 @@ export const PAGE_WORK: Record<PageSlug, { projects: string[]; tools: string[] }
     tools: ['Telegram Bot API', 'Telegram Mini App', 'Node.js', 'Python', 'PostgreSQL', 'REST API', 'Webhooks'],
   },
   'web-developer-tashkent': {
+    projects: ['Aidevix', 'ExpoBrokGroup', 'CEO AI', 'Belora Tashkent', 'UMAL Store', 'Olcha'],
+    tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'REST API', 'Vercel'],
+  },
+  'telegram-bot-price-tashkent': {
+    projects: ['StarPayUz Bot', 'Belora Tashkent'],
+    tools: ['Telegram Bot API', 'Telegram Mini App', 'Node.js', 'Python', 'PostgreSQL', 'REST API', 'Webhooks'],
+  },
+  'website-price-tashkent': {
     projects: ['Aidevix', 'ExpoBrokGroup', 'CEO AI', 'Belora Tashkent', 'UMAL Store', 'Olcha'],
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'REST API', 'Vercel'],
   },

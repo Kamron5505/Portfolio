@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { saveQuizLead } from '@/lib/analytics-store';
 import { getDict, isLocale, type Locale } from '@/lib/i18n';
+import { PRICES } from '@/lib/prices';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Консультация по итогам квиза. Ответы уходят в Gemini, обратно приходит
@@ -118,6 +119,11 @@ function buildPrompt(locale: Locale, answers: Answer[]): string {
     '- the estimate: a rough price range and timeline, stated plainly as preliminary and',
     '  firming up after a conversation. If their budget is unrealistic for what they asked',
     '  for, say so directly and suggest what to cut for a first release.',
+    '',
+    'Real starting prices, never quote a range that begins below them:',
+    `simple Telegram bot ${PRICES.bot}; bot with payments, database and admin panel ${PRICES.botFull};`,
+    `landing page ${PRICES.landing}; larger site or online store ${PRICES.site}; AI agent ${PRICES.agent}.`,
+    'If they need AI agents for several departments of a large company, also suggest ceo-ai.uz.',
     '',
     'Start each paragraph with a two-or-three word label of your own wording, written',
     `in ${LANGUAGE[locale]}, followed by a colon. Never write the labels in English unless`,
