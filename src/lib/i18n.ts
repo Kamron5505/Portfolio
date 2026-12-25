@@ -556,7 +556,7 @@ const uz: Dict = {
 
 const ru: Dict = {
   meta: {
-    title: `Камрон Фазилов (${SITE.name}) — ИИ-агенты для бизнеса в Ташкенте`,
+    title: `Камрон Фазилов — ИИ-агенты для бизнеса в Ташкенте`,
     description:
       'Камрон Фазилов — разработчик ИИ-агентов в Ташкенте. ИИ-агенты, Telegram-боты и сайты для бизнеса на Claude, GPT и open-source LLM.',
     ogLocale: 'ru_RU',
