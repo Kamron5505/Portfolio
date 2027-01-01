@@ -9,7 +9,6 @@ export default function Faq({ faq }: { faq: FaqText }) {
       <div className="slide-body">
         <Reveal className="text-center">
           <h2 className="section-title mx-auto max-w-3xl text-balance text-3xl! sm:text-5xl!">{faq.title}</h2>
-          <p className="eyebrow mt-3">{faq.eyebrow}</p>
         </Reveal>
 
         <Reveal className="mx-auto mt-12 max-w-3xl divide-y divide-line border-y border-line">

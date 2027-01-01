@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { FiMenu, FiX } from 'react-icons/fi';
 import InstallPWA from '@/components/InstallPWA';
@@ -23,7 +24,7 @@ function LocaleSwitcher({ current, path, className }: { current: Locale; path: s
   return (
     <ul
       aria-label="Language"
-      className={`m-0 inline-flex list-none items-center gap-2 p-0 font-mono text-[11px] uppercase ${className ?? ''}`}
+      className={`m-0 inline-flex list-none items-center gap-2 p-0 text-sm font-semibold uppercase ${className ?? ''}`}
     >
       {LOCALES.map((l, i) => (
         <li key={l} className="inline-flex items-center gap-2">
@@ -46,7 +47,7 @@ function LocaleSwitcher({ current, path, className }: { current: Locale; path: s
               hrefLang={l}
               lang={l}
               aria-label={LOCALE_NAMES[l]}
-              className="text-faint transition-colors hover:text-ink"
+              className="inline-block py-2 text-muted transition-colors hover:text-ink"
             >
               <span aria-hidden="true">{l}</span>
             </a>
@@ -116,15 +117,16 @@ export default function Navbar({
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? 'bg-bg/80 backdrop-blur-md' : 'bg-transparent'
+        scrolled ? 'bg-bg/85 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <nav className="wrap flex h-16 items-center justify-between gap-4" aria-label="Primary">
-        <a href="#top" aria-label="Kamron Fazilov" className="display-type text-[26px] leading-none text-ink">
-          K<span className="-ml-0.5 align-top text-[18px] text-accent">F</span>
+        <a href={nav[0]?.href.startsWith('#') ? '#top' : localeHref(locale, '')} className="display-type flex items-center gap-2.5 text-[17px] leading-none text-ink">
+          <Image src="/favicon.svg" alt="" width={36} height={36} unoptimized />
+          <span className="max-[380px]:sr-only">Kamron Fazilov</span>
         </a>
 
-        <ul className="hidden items-center gap-1 rounded-full border border-line bg-bg/60 p-1 backdrop-blur-md lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => {
             const isActive = active === item.href;
             return (
@@ -132,8 +134,8 @@ export default function Navbar({
                 <a
                   href={item.href}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`block rounded-full px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    isActive ? 'bg-accent text-bg' : 'text-muted hover:text-ink'
+                  className={`block rounded-lg px-2.5 py-1.5 text-[15px] font-semibold transition-colors ${
+                    isActive ? 'bg-accent text-night' : 'text-ink hover:text-accent'
                   }`}
                 >
                   {item.label}
@@ -143,23 +145,23 @@ export default function Navbar({
           })}
         </ul>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           {/* Кнопка сама скрывается там, где установка невозможна или уже сделана. */}
           <InstallPWA label={install.button} iosHint={install.iosHint} />
           <LocaleSwitcher current={locale} path={path} />
           <a
             href="#contact"
-            className="rounded-full border border-accent/60 px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-accent transition-colors hover:bg-accent hover:text-bg"
+            className="btn btn-sm"
           >
             {cta}
           </a>
         </div>
 
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-4 xl:hidden">
           <LocaleSwitcher current={locale} path={path} />
           <button
             type="button"
-            className="text-ink"
+            className="grid h-11 w-11 place-items-center text-ink"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -171,15 +173,15 @@ export default function Navbar({
       </nav>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-line bg-bg/95 backdrop-blur-md lg:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-bg/95 backdrop-blur-md xl:hidden">
           <ul className="wrap flex flex-col gap-1 py-4">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-full px-4 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-                    active === item.href ? 'bg-accent text-bg' : 'text-muted hover:bg-surface hover:text-ink'
+                  className={`block rounded-xl px-4 py-3 text-lg font-semibold transition-colors ${
+                    active === item.href ? 'bg-accent text-night' : 'text-ink hover:bg-surface'
                   }`}
                 >
                   {item.label}

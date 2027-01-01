@@ -21,8 +21,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     dir: 'ltr',
     // Совпадает с viewport.themeColor в layout — иначе Chrome берёт разные
     // цвета для строки состояния и сплеш-скрина.
-    background_color: '#08080C',
-    theme_color: '#08080C',
+    background_color: '#150d14',
+    theme_color: '#150d14',
     categories: ['portfolio', 'business', 'productivity'],
     icons: [
       // Векторная иконка — для витрин, которые её понимают.

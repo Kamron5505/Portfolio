@@ -8,7 +8,7 @@ import { scrollToTarget } from './SmoothScroll';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Анимации на GSAP: интро hero, скролл-ревилы секций, параллакс. Плавная
+ * Анимации на GSAP: скролл-ревилы секций, параллакс. Плавная
  * прокрутка и якоря живут в SmoothScroll. Компонент не рендерит
  * разметку — только вешает анимации на существующий DOM по data-атрибутам.
  *
@@ -22,56 +22,6 @@ export default function GsapEffects() {
 
     const ctx = gsap.context(() => {
       const ease = 'power3.out';
-
-      /* 1. Hero: имя по словам + каскад остальных элементов. */
-      const title = document.querySelector<HTMLElement>('[data-hero-title]');
-      let words: HTMLElement[] = [];
-      if (title) {
-        // Разбивка на слова выполняется один раз (guard на повторный запуск
-        // эффекта в StrictMode), но собрать словá и показать контейнер нужно
-        // при каждом запуске — иначе заголовок останется скрыт CSS-гейтом.
-        if (!title.dataset.split) {
-          const text = title.textContent ?? '';
-          title.setAttribute('aria-label', text);
-          title.dataset.split = '1';
-          title.innerHTML = text
-            .split(/\s+/)
-            .filter(Boolean)
-            .map(
-              (w) =>
-                `<span aria-hidden="true" style="display:inline-block;white-space:pre">${w} </span>`,
-            )
-            .join('');
-        }
-        words = Array.from(title.querySelectorAll<HTMLElement>('span'));
-        gsap.set(title, { opacity: 1 });
-      }
-      const heroItems = gsap.utils.toArray<HTMLElement>('[data-hero-item]');
-      const intro = gsap.timeline({ defaults: { ease } });
-      // Красный «D» выезжает из левого края, фото внутри «выпрыгивает».
-      const heroD = document.querySelector<HTMLElement>('[data-hero-d]');
-      if (heroD) {
-        intro.fromTo(
-          heroD,
-          { scaleX: 0, opacity: 1, transformOrigin: 'left center' },
-          { scaleX: 1, duration: 0.9, ease: 'expo.out' },
-        );
-        const avatar = heroD.querySelector('[data-hero-avatar]');
-        if (avatar) {
-          intro.from(avatar, { scale: 0.4, rotate: -25, opacity: 0, duration: 0.8, ease: 'back.out(1.7)' }, '-=0.45');
-        }
-      }
-      if (words.length) {
-        intro.from(words, { yPercent: 60, opacity: 0, duration: 0.7, stagger: 0.09 }, heroD ? '-=0.6' : 0);
-      }
-      if (heroItems.length) {
-        intro.fromTo(
-          heroItems,
-          { y: 22, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, stagger: 0.09 },
-          words.length ? '-=0.35' : 0,
-        );
-      }
 
       /* 2. Скролл-ревилы: всё, что обёрнуто в <Reveal> (data-reveal).
             Начальное скрытие делает CSS-гейт, GSAP доводит до видимого.

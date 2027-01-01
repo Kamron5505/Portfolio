@@ -5,32 +5,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-bg: #04060a;
-  --color-surface: #0a1424;
-  --color-surface-2: #0f1f36;
-  --color-line: rgba(170, 205, 245, 0.16);
-  --color-ink: #eef2f7;
-  --color-muted: #9aa6b5;
-  --color-faint: #5f6b7a;
-  /* Голубая «пилюля» активного пункта меню из референса. */
-  --color-accent: #a9d4ff;
-  /* Красный блок за фото на обложке. */
-  --color-accent-2: #c8102e;
-  --color-navy: #0d2f52;
-  --color-steel: #c3c7cd;
-  /* Токены shadcn, которые ждут компоненты Kokonut UI и Bklit UI. */
-  --color-foreground: #eef2f7;
-  --color-background: #04060a;
-  --color-muted-foreground: #9aa6b5;
+  /* Палитра роликов @kamron_agent: тёплая ночь, жёлтая и голубая подсветка
+     субтитров, красный — машина и худи. */
+  --color-bg: #150d14;
+  --color-surface: #21151f;
+  --color-surface-2: #2e1f2b;
+  --color-line: rgba(255, 250, 240, 0.16);
+  --color-ink: #fffaf0;
+  --color-muted: #dccfc8;
+  --color-faint: #b3a4a6;
+  --color-accent: #ffd43b;
+  --color-accent-2: #c81e2b;
+  --color-sky: #8cc8ff;
+  --color-night: #14101c;
+  --color-foreground: #fffaf0;
+  --color-background: #150d14;
+  --color-muted-foreground: #dccfc8;
 
-  /* Переменные next/font названы иначе (--font-montserrat и т.д.), иначе
-     тема ссылалась бы сама на себя. Anton SC без кириллицы — русские
-     заголовки подхватывает Oswald. */
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
-  --font-display: var(--font-anton), var(--font-oswald), Impact, sans-serif;
-  --font-condensed: var(--font-oswald), Impact, sans-serif;
-  /* Мелкие подписи в референсе — тот же гротеск капсом, не моноширинный. */
-  --font-mono: var(--font-montserrat), system-ui, sans-serif;
+  /* Заголовки — Montserrat 900, как субтитры в роликах; текст — Golos. */
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), 'Arial Black', sans-serif;
+  --font-condensed: var(--font-montserrat), 'Arial Black', sans-serif;
+  --font-mono: var(--font-golos), system-ui, sans-serif;
 
   --container-content: 1240px;
 
@@ -95,12 +91,12 @@
   }
 
   ::selection {
-    background: rgba(169, 212, 255, 0.3);
-    color: #eef2f7;
+    background: #ffd43b;
+    color: #14101c;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-sky);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -110,21 +106,14 @@
     cursor: pointer;
   }
 
-  section[id] {
-    scroll-margin-top: 4.5rem;
-  }
-
   ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: #04060a; }
-  ::-webkit-scrollbar-thumb { background: #22344a; border: 3px solid #04060a; border-radius: 999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #a9d4ff; }
+  ::-webkit-scrollbar-track { background: #150d14; }
+  ::-webkit-scrollbar-thumb { background: #5a3f52; border: 3px solid #150d14; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #ffd43b; }
 
   /* Анимируемые элементы прячем до старта интро, чтобы SSR-контент не
      мигал. Только при работающем JS и без reduced motion. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    [data-hero-title],
-    [data-hero-item],
-    [data-hero-d],
     [data-reveal] {
       opacity: 0;
     }
@@ -136,59 +125,160 @@
 }
 
 @utility eyebrow {
-  @apply font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-accent;
+  @apply font-sans text-[15px] font-semibold text-accent;
 }
 
-/* Anton SC есть только в 400 — font-synthesis запрещает фальшивый жирный,
-   а 700 достаётся кириллическому Oswald. */
 @utility display-type {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-synthesis: none;
-
-  &:lang(ru) {
-    text-transform: uppercase;
-    letter-spacing: 0;
-  }
+  font-weight: 900;
+  letter-spacing: -0.015em;
 }
 
-/* Заголовки как в референсе: «плакатный» small caps серо-стального цвета. */
 @utility section-title {
-  @apply display-type text-4xl leading-none tracking-[0.01em] sm:text-6xl;
-  background: linear-gradient(180deg, #e4e7eb 0%, #a9afb7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  @apply display-type text-[clamp(1.95rem,4.2vw,3.5rem)] leading-[1.1] text-ink;
+  text-wrap: balance;
 }
 
-@utility poster {
-  @apply display-type leading-[0.9];
-  background: linear-gradient(180deg, #e9ecef 0%, #b3b9c1 55%, #8d949d 100%);
-  background-size: 100% 220%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 6s ease-in-out infinite;
-}
-
-/* Полноширинная секция-«слайд»: фон на всю ширину экрана, синее свечение
-   в углу и медленно дрейфующий блик. Контент центрирует .wrap внутри. */
+/* Секция внутренних страниц: ровный тёплый фон без свечений. */
 @utility slide {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(169, 212, 255, 0.08);
-  background:
-    radial-gradient(60% 90% at 100% 0%, rgba(22, 74, 128, 0.5), transparent 60%),
-    radial-gradient(45% 70% at 0% 100%, rgba(13, 47, 82, 0.55), transparent 65%),
-    #03050a;
+  background: var(--color-bg);
+}
 
+@utility slide-left {
+  background: var(--color-surface);
+}
+
+@utility slide-cover {
+  background: #3a1030;
+}
+
+@utility slide-body {
+  @apply py-20 lg:py-28;
+}
+
+/* Подсветка слова — главный приём роликов. */
+@utility hl {
+  border-radius: 0.16em;
+  background: var(--color-accent);
+  padding: 0 0.16em;
+  color: var(--color-night);
+  -webkit-text-stroke: 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@utility hl-blue {
+  background: var(--color-sky);
+}
+
+/* Белый текст с тёмной обводкой: читается поверх любого неба. */
+@utility outlined {
+  color: var(--color-ink);
+  -webkit-text-stroke: 8px var(--color-night);
+  paint-order: stroke fill;
+}
+
+@utility subtitle {
+  @apply display-type outlined;
+
+  & > span {
+    border-radius: 0.3em;
+    padding: 0.05em 0.24em;
+  }
+
+  & > .live {
+    background: var(--color-accent);
+    color: var(--color-night);
+    -webkit-text-stroke: 0;
+  }
+
+  & > .live-blue {
+    background: var(--color-sky);
+  }
+}
+
+@utility btn {
+  @apply display-type inline-flex min-h-[54px] items-center gap-2.5 rounded-2xl border-[3px] border-night bg-accent px-6 text-base text-night transition-transform duration-150;
+  letter-spacing: 0;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@utility btn-light {
+  background: #fffaf0;
+}
+
+@utility btn-sm {
+  @apply min-h-11 px-4 text-sm;
+}
+
+/* Светлая карточка: внутри неё те же классы цветов, но для бумаги. */
+@utility paper {
+  --color-ink: #14101c;
+  --color-muted: #4c4350;
+  --color-faint: #6b606f;
+  --color-line: rgba(20, 16, 28, 0.2);
+  --color-surface: #fffaf0;
+  --color-surface-2: #f4e9d8;
+  background: #fffaf0;
+  color: #14101c;
+}
+
+@utility pick {
+  @apply min-h-11 rounded-xl border-2 border-[#14101c33] px-4 text-[15px] font-semibold text-[#14101c] transition-colors;
+
+  &:hover {
+    background: var(--color-accent);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: #14101c;
+    background: #14101c;
+    color: #fffaf0;
+  }
+}
+
+/* Картинка сцены растворяется в фоне секции со стороны текста. */
+@utility scene-pic {
+  mask-image: linear-gradient(#000 74%, transparent);
+
+  @media (min-width: 1024px) {
+    mask-image: linear-gradient(90deg, #000 72%, transparent);
+  }
+}
+
+@utility scene-pic-right {
+  @media (min-width: 1024px) {
+    mask-image: linear-gradient(270deg, #000 72%, transparent);
+  }
+}
+
+@utility hero-shade {
+  background: linear-gradient(0deg, #1a0d22 0%, transparent 34%), linear-gradient(180deg, rgba(21, 10, 30, 0.6) 0%, transparent 18%);
+
+  @media (min-width: 1024px) {
+    background: linear-gradient(90deg, rgba(21, 10, 30, 0.9) 0%, rgba(21, 10, 30, 0.68) 34%, transparent 62%), linear-gradient(0deg, #150d14 0%, transparent 20%), linear-gradient(180deg, rgba(21, 10, 30, 0.72) 0%, transparent 15%);
+  }
+}
+
+@utility car {
   &::before {
     content: '';
     position: absolute;
-    inset: -20%;
-    pointer-events: none;
-    background: radial-gradient(30% 35% at 50% 50%, rgba(37, 120, 210, 0.14), transparent 70%);
-    animation: drift 18s ease-in-out infinite alternate;
+    inset: auto 6% 2%;
+    height: 11%;
+    border-radius: 50%;
+    background: #0a0410;
+    filter: blur(16px);
+    opacity: 0.8;
   }
 
   & > * {
@@ -196,28 +286,12 @@
   }
 }
 
-@utility slide-left {
-  background:
-    radial-gradient(60% 90% at 0% 0%, rgba(22, 74, 128, 0.55), transparent 60%),
-    radial-gradient(50% 70% at 100% 100%, rgba(13, 47, 82, 0.5), transparent 65%),
-    #03050a;
+@utility car-ride {
+  animation: ride 0.5s ease-in-out infinite alternate;
 }
 
-@utility slide-cover {
-  background: linear-gradient(100deg, #04070d 0%, #071426 45%, #0d2f52 100%);
-}
-
-@utility slide-body {
-  @apply py-20 sm:py-24 lg:py-28;
-}
-
-@utility body-caps {
-  @apply font-sans text-[12px] font-medium uppercase leading-[1.7] tracking-[0.04em] text-muted;
-}
-
-/* Квадратные «иконки приложений» из блока Software Skills. */
-@utility app-tile {
-  @apply grid h-12 w-12 place-items-center rounded-xl border text-[22px] transition-transform duration-300 hover:-translate-y-1 sm:h-14 sm:w-14 sm:text-[26px];
+@keyframes ride {
+  to { transform: translateY(-4px) rotate(0.25deg); }
 }
 
 @utility card {
@@ -225,7 +299,7 @@
 }
 
 @utility chip {
-  @apply inline-flex items-center rounded-md border border-line bg-surface-2/60 px-2.5 py-1 font-mono text-[11px] text-muted transition-colors;
+  @apply inline-flex items-center rounded-md border border-line bg-surface-2/60 px-2.5 py-1 font-sans text-[13px] text-muted transition-colors;
 }
 
 @utility display-balance {
@@ -235,16 +309,6 @@
 /* Края каруселей растворяются в фоне. */
 @utility fade-x {
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-
-@keyframes drift {
-  0% { transform: translate(-18%, -12%); }
-  100% { transform: translate(18%, 14%); }
-}
-
-@keyframes shimmer {
-  0%, 100% { background-position: 0 0; }
-  50% { background-position: 0 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

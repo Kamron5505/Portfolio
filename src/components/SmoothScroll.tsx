@@ -11,10 +11,10 @@ let instance: Lenis | null = null;
 
 /** Плавно прокрутить к элементу/позиции с отступом под фиксированный навбар. */
 export function scrollToTarget(target: Element | number) {
-  const offset = typeof target === 'number' ? 0 : -64;
-  if (instance) instance.scrollTo(target as HTMLElement | number, { offset, duration: 1.2 });
+  // Секции сами держат отступ под шапку, поэтому встают ровно к верху экрана.
+  if (instance) instance.scrollTo(target as HTMLElement | number, { duration: 1.2 });
   else if (typeof target === 'number') window.scrollTo({ top: target });
-  else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset });
+  else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY });
 }
 
 // Инерционная плавная прокрутка всего сайта (Lenis) и переходы по якорям.
