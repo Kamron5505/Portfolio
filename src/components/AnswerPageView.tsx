@@ -9,10 +9,8 @@ import Navbar from './Navbar';
 import Slide from './Slide';
 
 const heading = 'display-type text-2xl leading-tight text-ink sm:text-3xl';
-const button =
-  'inline-flex items-center gap-2 rounded-full border border-accent/60 px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors';
-const primary = `${button} bg-accent text-bg hover:bg-ink`;
-const secondary = `${button} text-accent hover:bg-accent hover:text-bg`;
+const primary = 'btn';
+const secondary = 'btn btn-light';
 const textLink = 'text-accent underline underline-offset-4 hover:text-ink';
 
 export default async function AnswerPageView({ locale, slug }: { locale: Locale; slug: PageSlug }) {

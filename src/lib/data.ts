@@ -79,7 +79,7 @@ export const SOCIALS = [
     url: 'https://www.linkedin.com/in/kamron-fazilov-5494a1419',
     icon: 'linkedin',
   },
-  { label: 'Instagram', handle: '@kamron.devv', url: 'https://www.instagram.com/kamron.devv', icon: 'instagram' },
+  { label: 'Instagram', handle: '@kamron_agent', url: 'https://www.instagram.com/kamron_agent', icon: 'instagram' },
 ] as const;
 
 // Все «это я» ссылки для sameAs.

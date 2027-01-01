@@ -45,7 +45,7 @@ function ProgressRing({ done, total, label }: { done: number; total: number; lab
           fill="none"
           strokeWidth={stroke}
           stroke="currentColor"
-          className="text-line"
+          className="text-black/15"
         />
         <circle
           cx={size / 2}
@@ -57,10 +57,10 @@ function ProgressRing({ done, total, label }: { done: number; total: number; lab
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - progress)}
-          className="text-accent transition-[stroke-dashoffset] duration-500 ease-out"
+          className="text-accent-2 transition-[stroke-dashoffset] duration-500 ease-out"
         />
       </svg>
-      <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-mono text-[10px] text-muted">
+      <span aria-hidden="true" className="absolute inset-0 grid place-items-center text-[11px] font-semibold text-muted">
         {done}/{total}
       </span>
     </span>
@@ -70,7 +70,7 @@ function ProgressRing({ done, total, label }: { done: number; total: number; lab
 /** Бейдж «AI агент» над репликами ассистента. */
 function AgentBadge({ label }: { label: string }) {
   return (
-    <p className="mb-3 inline-flex items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
+    <p className="mb-3 inline-flex items-center gap-2 rounded-md bg-accent px-2.5 py-1 text-[13px] font-semibold text-night">
       <span className="relative flex h-1.5 w-1.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-2 opacity-75" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-2" />
@@ -162,18 +162,18 @@ export default function QuizCard({
   const remainingLabel = finished ? text.done.badge : plural(locale, total - index, text.remaining);
 
   return (
-    <div className="card mx-auto max-w-3xl overflow-hidden">
+    <div className="paper overflow-hidden rounded-[26px] border-[3px] border-[#14101c]">
       {/* ── Шапка: прогресс ─────────────────────────────────────────────── */}
       <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
         <ProgressRing done={index} total={total} label={remainingLabel} />
-        <p className="font-mono text-xs text-muted sm:text-[13px]">{remainingLabel}</p>
+        <p className="text-sm font-semibold text-muted">{remainingLabel}</p>
       </div>
 
       {/* ── Диалог ──────────────────────────────────────────────────────── */}
       <div
         ref={logRef}
         aria-live="polite"
-        className="max-h-80 space-y-6 overflow-y-auto px-5 py-6 sm:max-h-104 sm:px-6"
+        className="max-h-[27rem] space-y-6 overflow-y-auto px-5 py-6 sm:max-h-[27rem] sm:px-6"
       >
         <div>
           <AgentBadge label={text.badge} />
@@ -184,7 +184,7 @@ export default function QuizCard({
         {answers.map((value, i) => (
           <div key={i} className="space-y-3">
             <p className="max-w-xl text-sm leading-relaxed text-faint">{text.questions[i].title}</p>
-            <p className="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm border border-accent/25 bg-accent/10 px-4 py-2.5 text-sm text-ink">
+            <p className="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-[#ffd99c] px-4 py-2.5 text-sm text-ink">
               {value}
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function QuizCard({
                 <button
                   type="button"
                   onClick={() => void consult(answers)}
-                  className="mt-4 inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:bg-surface-2"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-night hover:bg-surface-2"
                 >
                   <FiRotateCcw size={14} aria-hidden="true" /> {text.result.retry}
                 </button>
@@ -264,7 +264,7 @@ export default function QuizCard({
           <>
             {current.options.length > 0 && (
               <div className="mb-4">
-                <p className="eyebrow mb-3 text-faint">{text.quickLabel}</p>
+                <p className="mb-3 text-sm font-semibold text-muted">{text.quickLabel}</p>
                 {/* На мобильных — одна строка с горизонтальным скроллом,
                     от sm — обычный перенос. Отрицательные отступы дают чипсам
                     уехать под край карточки, а не обрезаться по паддингу. */}
@@ -277,7 +277,7 @@ export default function QuizCard({
                           onClick={() => answer(option)}
                           // Крупнее базового .chip: это зона нажатия пальцем,
                           // а не подпись к карточке.
-                          className="chip whitespace-nowrap px-3 py-2.5 text-xs hover:border-accent/40 hover:bg-surface-2 hover:text-ink"
+                          className="pick whitespace-nowrap"
                         >
                           {option}
                         </button>
@@ -302,12 +302,12 @@ export default function QuizCard({
                 maxLength={MAX_ANSWER_LEN}
                 placeholder={text.placeholder}
                 aria-label={current.title}
-                className="min-w-0 flex-1 rounded-lg border border-line bg-surface-2/60 px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-accent/50"
+                className="min-w-0 flex-1 rounded-lg border border-line bg-surface-2/60 px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-faint focus:border-night"
               />
               <button
                 type="submit"
                 disabled={draft.trim().length === 0}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-medium text-bg transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30 disabled:pointer-events-none disabled:opacity-40 sm:px-5"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-night px-4 py-3 text-sm font-semibold text-[#fffaf0] transition-all hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-40 sm:px-5"
               >
                 {text.send}
                 <FiArrowUpRight size={16} aria-hidden="true" />
@@ -317,7 +317,7 @@ export default function QuizCard({
         ) : (
           <div className="space-y-5">
             <div>
-              <p className="eyebrow mb-3 text-faint">{text.done.recapLabel}</p>
+              <p className="mb-3 text-sm font-semibold text-muted">{text.done.recapLabel}</p>
               <ul className="flex flex-wrap gap-2">
                 {answers.map((value, i) => (
                   // whitespace-normal: свободный ответ может быть длинным,
@@ -332,14 +332,14 @@ export default function QuizCard({
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={contactHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
+                className="inline-flex items-center gap-2 rounded-lg bg-night px-5 py-3 text-sm font-semibold text-[#fffaf0] transition-transform hover:-translate-y-0.5"
               >
                 {text.done.cta} <FiArrowUpRight size={16} aria-hidden="true" />
               </a>
               <button
                 type="button"
                 onClick={restart}
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:bg-surface-2"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-night hover:bg-surface-2"
               >
                 <FiRotateCcw size={15} aria-hidden="true" /> {text.done.restart}
               </button>
